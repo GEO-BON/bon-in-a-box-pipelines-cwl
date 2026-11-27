@@ -1,0 +1,112 @@
+# Environment inputs. Refer to the CWL file for more information about each input.
+
+environment: RUNNER.ENV FILE HERE AS URL or file://
+# runFolder:  # type 'Directory' (optional)
+#     class: Directory
+#     path: file:///home/name/code/cwl-temp/outputs
+# envFolder:  # default value of type 'Directory'.
+#     class: Directory
+#     path: file:///home/name/code/cwl-temp/envs
+# scripts_root:  # type 'Directory' (optional)
+#     class: Directory
+#     path: a/directory/path
+condaPackURL: "https://object-arbutus.alliancecan.ca/swift/v1/3857940e33774dca8ae21e4999fe402e/conda-pack/"  # default value of type 'string'.
+
+
+# Script inputs. Refer to the CWL file for more information about each input.
+pipeline@46: 2  # default value of type 'int'. (optional)
+pipeline@152: null
+pipeline@151: null
+pipeline@149: null
+pipeline@148: null
+pipeline@147: 10  # default value of type 'int'. (optional)
+pipeline@146: "2024"  # default value of type 'string'. (optional)
+pipeline@145: "1980"  # default value of type 'string'. (optional)
+pipeline@140:  # "file:///home/jmlord/code/cwl-temp/export/workflows/SDM/SDM_maxEnt.cwl#pipeline@140/bboxCRS" record type.
+  CRS:
+    CRSBboxWGS84:
+      - -180
+      - -85.06
+      - 180
+      - 85.06
+    authority: EPSG
+    code: 3857
+    name: WGS 84 / Pseudo-Mercator
+    proj4Def: >-
+      +proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1
+      +units=m +nadgrids=@null +wktext +no_defs +type=crs
+    unit: metre
+    wktDef: >-
+      PROJCS["WGS 84 / Pseudo-Mercator",GEOGCS["WGS
+      84",DATUM["WGS_1984",SPHEROID["WGS
+      84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]],PROJECTION["Mercator_1SP"],PARAMETER["central_meridian",0],PARAMETER["scale_factor",1],PARAMETER["false_easting",0],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],EXTENSION["PROJ4","+proj=merc
+      +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m
+      +nadgrids=@null +wktext +no_defs"],AUTHORITY["EPSG","3857"]]
+  bbox:
+    - -12880743
+    - 6627417
+    - -12748366
+    - 6668579
+pipeline@128: 1000  # default value of type 'float'.
+pipeline@121:  # array of type 'string'
+  - Cervus canadensis
+data>loadFromStac.yml@150|stac_url: "https://stac.geobon.org/"  # default value of type 'string'. (optional)
+data>loadFromStac.yml@150|collections_items: ["esacci-lc|esacci-lc-2020"]  # array of type 'string' (optional)
+data>loadFromStac.yml@144|stac_url: "https://stac.geobon.org/"  # default value of type 'string'. (optional)
+data>loadFromStac.yml@144|collections_items: ["chelsa-clim|bio1", "chelsa-clim|bio12"]  # array of type 'string' (optional)
+data>GBIFHeatmapFromSTAC.yml@139|taxa: "mammals"  # enum; valid values: "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/data>GBIFHeatmapFromSTAC.yml@139|taxa/reptiles", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/data>GBIFHeatmapFromSTAC.yml@139|taxa/plants", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/data>GBIFHeatmapFromSTAC.yml@139|taxa/mammals", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/data>GBIFHeatmapFromSTAC.yml@139|taxa/birds", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/data>GBIFHeatmapFromSTAC.yml@139|taxa/arthropods", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/data>GBIFHeatmapFromSTAC.yml@139|taxa/amphibians", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/data>GBIFHeatmapFromSTAC.yml@139|taxa/all"
+STAC>createCollection.yml@153|collection_name: "biab-cervus-canadensis"  # default value of type 'string'. (optional)
+STAC>createCollection.yml@153|collection_license: "CC-BY"  # default value of type 'string'. (optional)
+STAC>createCollection.yml@153|collection_description: "SDM of Cervus canadensis"  # default value of type 'string'. (optional)
+SDM>selectBackground.yml@40|n_background: 1000  # default value of type 'int'. (optional)
+SDM>selectBackground.yml@40|method_background: "random"  # enum; valid values: "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/SDM>selectBackground.yml@40|method_background/random", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/SDM>selectBackground.yml@40|method_background/inclusion_buffer", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/SDM>selectBackground.yml@40|method_background/weighted_raster", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/SDM>selectBackground.yml@40|method_background/unweighted_raster", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/SDM>selectBackground.yml@40|method_background/thickening"
+SDM>runMaxent.yml@108|rm:  # array of type 'float'
+  - 0.5
+  - 1
+  - 2
+SDM>runMaxent.yml@108|partition_type: "randomkfold"  # enum; valid values: "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/SDM>runMaxent.yml@108|partition_type/randomkfold", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/SDM>runMaxent.yml@108|partition_type/jackknife", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/SDM>runMaxent.yml@108|partition_type/block", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/SDM>runMaxent.yml@108|partition_type/checkerboard1", "https://raw.githubusercontent.com/GEO-BON/bon-in-a-box-pipelines-cwl/refs/heads/main/workflows-packed/SDM/SDM_maxEnt_multi_STAC.cwl#main/SDM>runMaxent.yml@108|partition_type/checkerboard2"
+SDM>runMaxent.yml@108|fc: ["L", "LQ", "LQH"]  # array of type 'string' (optional)
+
+
+
+
+# pipeline@151:
+#   - asset: landcover
+#     catalog: https://planetarycomputer.microsoft.com/api/stac/v1
+#     categorical: true
+#     collection: nrcan-landcover
+#     date: null
+#     href: null
+#     item: null
+#     items_are_tiles: true
+#     type: image/tiff; application=geotiff; profile=cloud-optimized
+#   - asset: bio1
+#     catalog: https://stac.geobon.org
+#     categorical: false
+#     collection: chelsa-clim
+#     date: '1981-01-01'
+#     href: >-
+#       https://object-arbutus.alliancecan.ca/86e1f3d5df8442d39450533329f621ae:stac/CHELSA/climatologies/CHELSA_bio1_1981-2010_V.2.1.tif
+#     item: bio1
+#     items_are_tiles: false
+#     type: image/tiff; application=geotiff; profile=cloud-optimized
+#   - asset: bhi
+#     catalog: https://stac.api.unbiodiversitylab.org
+#     categorical: false
+#     collection: csiro-biodiversity-indicator-data
+#     date: '2024-07-01'
+#     href: >-
+#       https://unblrasterprod.blob.core.windows.net/data-prod/UNBL/csiro/bhi/items/cogs/bhi-2024.tif?st=2026-11-26T18%3A45%3A00Z&se=2026-11-26T21%3A00%3A00Z&sp=r&spr=https&sv=2026-10-06&sr=b&scid=60f430a8-6c21-5c61-8b95-908749edfa18&skoid=94bfc3da-eb1b-49af-ad3b-fd235c0e83e9&sktid=8a28c155-4f07-42b5-ae59-e480499031dd&skt=2026-11-25T23%3A30%3A00Z&ske=2026-11-28T00%3A00%3A00Z&sks=b&skv=2026-10-06&sig=dixsTzM6iJMikOly7h7wHtoBXhuCvfx0rjxd2rOGcpw%3D
+#     item: '2024'
+#     items_are_tiles: false
+#     type: image/tiff; application=geotiff
+#   - asset: bio2
+#     catalog: https://stac.geobon.org
+#     categorical: false
+#     collection: chelsa-clim
+#     date: '1981-01-01'
+#     href: >-
+#       https://object-arbutus.alliancecan.ca/86e1f3d5df8442d39450533329f621ae:stac/CHELSA/climatologies/CHELSA_bio2_1981-2010_V.2.1.tif
+#     item: bio2
+#     items_are_tiles: false
+#     type: image/tiff; application=geotiff; profile=cloud-optimized
