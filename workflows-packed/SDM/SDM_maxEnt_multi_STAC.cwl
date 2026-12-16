@@ -3393,10 +3393,12 @@
                         {
                             "source": [
                                 "#main/data>loadFromStac.yml@150/rasters_out",
-                                "#main/data>loadFromStac.yml@144/rasters_out"
+                                "#main/data>loadFromStac.yml@144/rasters_out",
+                                "#main/downloadDatacube/rasters"
                             ],
                             "linkMerge": "merge_flattened",
-                            "id": "#main/SDM>removeCollinearity.yml@97/rasters"
+                            "id": "#main/SDM>removeCollinearity.yml@97/rasters",
+                            "pickValue": "all_non_null"
                         },
                         {
                             "source": "#main/runFolder",
@@ -3944,7 +3946,8 @@
                     "out": [
                         "#main/data>loadFromStac.yml@150/rasters_out"
                     ],
-                    "id": "#main/data>loadFromStac.yml@150"
+                    "id": "#main/data>loadFromStac.yml@150",
+                    "when": "$(inputs.collections_items !== null && inputs.collections_items.length > 0)"
                 },
                 {
                     "run": "#cleanCoordinates.cwl",
@@ -4177,6 +4180,23 @@
                         ]
                     },
                     "id": "#main/prepareRunnerEnv"
+                },
+                {
+                    "run": "#downloadStacCatalog.cwl",
+                    "in": [
+                        {
+                            "source": "#main/data>loadFromStac.yml@150|stac_url",
+                            "id": "#main/downloadDatacube/stac_url"
+                        },
+                        {
+                            "source": "#main/data>loadFromStac.yml@150|collections_items",
+                            "id": "#main/downloadDatacube/collections_items"
+                        }
+                    ],
+                    "out": [
+                        "#main/downloadDatacube/rasters"
+                    ],
+                    "id": "#main/downloadDatacube"
                 }
             ],
             "outputs": [
@@ -4237,6 +4257,65 @@
                 }
             ],
             "id": "#main"
+        },
+        {
+            "class": "CommandLineTool",
+            "label": "Download static STAC catalog",
+            "doc": "Downloads the GeoTIFF assets of a static STAC catalog (e.g. an openEO datacube) when no collections_items are given.",
+            "requirements": [
+                {
+                    "dockerPull": "ghcr.io/geo-bon/bon-in-a-box-pipelines/runner-conda-cwl:sha-5f300f2",
+                    "class": "DockerRequirement"
+                },
+                {
+                    "networkAccess": true,
+                    "class": "NetworkAccess"
+                }
+            ],
+            "baseCommand": [
+                "python3",
+                "-c",
+                "import argparse, json, sys, urllib.parse, urllib.request\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--url\")\nparser.add_argument(\"--item\", action=\"append\", default=[])\nargs = parser.parse_args()\n\n\ndef get_json(url):\n    return json.load(urllib.request.urlopen(url))\n\n\nif args.url is None:\n    sys.exit(0)\n\nif args.item:\n    try:\n        doc = get_json(args.url)\n    except Exception:\n        doc = None  # Leave error reporting to loadFromStac.\n    if isinstance(doc, dict) and \"type\" in doc and \"conformsTo\" not in doc:\n        sys.exit(\"stac_url is a static STAC catalog (e.g. an openEO datacube), not a STAC API. Set collections_items to [] to use it as datacube.\")\n    sys.exit(0)\n\ntifs = []\n\n\ndef visit(url):\n    doc = get_json(url)\n    if \"conformsTo\" in doc:\n        sys.exit(\"collections_items is empty, but stac_url is a STAC API, not a static catalog (e.g. an openEO datacube).\")\n    if doc.get(\"type\") == \"Feature\":\n        tifs.extend(urllib.parse.urljoin(url, a[\"href\"]) for a in doc[\"assets\"].values() if \"tiff\" in a.get(\"type\", \"\"))\n    for link in doc.get(\"links\", []):\n        if link.get(\"rel\") in (\"item\", \"child\"):\n            visit(urllib.parse.urljoin(url, link[\"href\"]))\n\n\nvisit(args.url)\nif not tifs:\n    sys.exit(\"No GeoTIFF assets found in \" + args.url)\nfor i, href in enumerate(tifs, start=1):\n    urllib.request.urlretrieve(href, f\"datacube_{i}.tif\")\n"
+            ],
+            "inputs": [
+                {
+                    "type": [
+                        "null",
+                        "string"
+                    ],
+                    "inputBinding": {
+                        "prefix": "--url"
+                    },
+                    "id": "#downloadStacCatalog.cwl/stac_url"
+                },
+                {
+                    "type": [
+                        "null",
+                        {
+                            "type": "array",
+                            "items": "string",
+                            "inputBinding": {
+                                "prefix": "--item"
+                            }
+                        }
+                    ],
+                    "inputBinding": {},
+                    "id": "#downloadStacCatalog.cwl/collections_items"
+                }
+            ],
+            "outputs": [
+                {
+                    "type": {
+                        "type": "array",
+                        "items": "File"
+                    },
+                    "outputBinding": {
+                        "glob": "datacube_*.tif"
+                    },
+                    "id": "#downloadStacCatalog.cwl/rasters"
+                }
+            ],
+            "id": "#downloadStacCatalog.cwl"
         }
     ],
     "cwlVersion": "v1.2"
